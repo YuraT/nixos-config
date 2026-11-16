@@ -14,13 +14,22 @@
   boot.extraModulePackages = [ ];
 
   fileSystems."/" =
-    { device = "zroot/ROOT/nixos/default";
-      fsType = "zfs";
+    { device = "/dev/mapper/luks-c5df5b80-fad5-4b61-ba51-a14783c0be59";
+      fsType = "btrfs";
+    };
+
+  boot.initrd.luks.devices."luks-c5df5b80-fad5-4b61-ba51-a14783c0be59".device = "/dev/disk/by-uuid/c5df5b80-fad5-4b61-ba51-a14783c0be59";
+
+  fileSystems."/home" =
+    { device = "/dev/mapper/luks-c5df5b80-fad5-4b61-ba51-a14783c0be59";
+      fsType = "btrfs";
+      options = [ "subvol=home" ];
     };
 
   fileSystems."/nix" =
-    { device = "zroot/data/nix";
-      fsType = "zfs";
+    { device = "/dev/mapper/luks-c5df5b80-fad5-4b61-ba51-a14783c0be59";
+      fsType = "btrfs";
+      options = [ "subvol=nix" ];
     };
 
   fileSystems."/boot" =

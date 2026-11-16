@@ -7,7 +7,6 @@
     "sysrq_always_enabled=1"
   ];
 
-  boot.kernelPackages = pkgs.linuxKernel.packages.linux_7_2;
   boot.loader = {
     efi.canTouchEfiVariables = true;
     timeout = 3;

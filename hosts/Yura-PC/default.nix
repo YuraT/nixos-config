@@ -12,6 +12,8 @@
     ];
   opts.kb-input.enable = true;
 
+  boot.kernelPackages = pkgs.linuxPackages_latest;
+
   # Bootloader.
   boot.kernelParams = [
     "amd_iommu=on"

@@ -6,6 +6,8 @@
       ./hardware-configuration.nix
     ];
 
+  boot.kernelPackages = pkgs.linuxPackages;
+    
   # Bootloader.
   boot.kernelParams = [
     "sysrq_always_enabled=1"
