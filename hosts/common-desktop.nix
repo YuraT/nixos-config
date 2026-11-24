@@ -60,7 +60,6 @@
   hardware.bluetooth.enable = true;
   hardware.bluetooth.powerOnBoot = false;
   programs.kdeconnect.enable = true;
-  programs.fish.enable = true;
   programs.git.enable = true;
   programs.git.lfs.enable = true;
   # https://nixos.wiki/wiki/Git

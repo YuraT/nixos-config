@@ -52,7 +52,6 @@ in
   security.sudo.wheelNeedsPassword = false;
 
   programs.firefox.enable = true;
-  programs.fish.enable = true;
   programs.git.enable = true;
   programs.neovim.enable = true;
   programs.bat.enable = true;
