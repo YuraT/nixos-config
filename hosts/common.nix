@@ -20,6 +20,11 @@
   };
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  nix.settings.extra-substituters = [ "http://10.17.1.100:5000" ];
+  nix.settings.extra-trusted-public-keys = [
+    "nix-builder:PhxOkUyF2KD9ALkSC6saB2zoPp1o6hMOOpgp5/gngKI="
+  ];
+  nix.settings.connect-timeout = 5;
 
   environment.etc."current-system-packages".text =
     let

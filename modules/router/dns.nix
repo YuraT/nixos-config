@@ -26,6 +26,7 @@ let
     "|opnsense."
     "|vpgen."
     "|woodpecker."
+    "|woodpecker-grpc."
     "||pgrok."
     "|sync."
     "|minecruft."

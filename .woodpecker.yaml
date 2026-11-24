@@ -1,0 +1,19 @@
+when:
+  - event: [push, manual]
+
+labels:
+  backend: local
+  nix-builder: true
+
+clone:
+  - name: clone
+    image: woodpecker-plugin-git
+
+steps:
+  - name: build-and-cache
+    image: bash
+    environment:
+      TRANSCRYPT_PASSWORD:
+        from_secret: transcrypt_password
+    commands:
+      - bash ci/build.sh

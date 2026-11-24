@@ -59,6 +59,16 @@
     apps.x86_64-linux.secrix = secrix.secrix self;
 
     nixosConfigurations = {
+      builder = nixpkgs.lib.nixosSystem {
+        system = "x86_64-linux";
+        modules = [
+          ./modules
+          ./hosts/common.nix
+          ./hosts/hw-vm.nix
+          ./hosts/builder
+          ./users/cazzzer
+        ];
+      };
       Yura-PC = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
         modules = [
