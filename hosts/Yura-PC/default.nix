@@ -31,10 +31,19 @@
   # https://nixos.wiki/wiki/Accelerated_Video_Playback
   hardware.graphics.extraPackages = with pkgs; [
     intel-media-driver # LIBVA_DRIVER_NAME=iHD
+    vpl-gpu-rt
   ];
 
   environment.systemPackages = with pkgs; [
     lmstudio
+  ];
+
+  services.ollama.enable = true;
+  services.ollama.package = pkgs.ollama-vulkan;
+
+  programs.obs-studio.enable = true;
+  programs.obs-studio.plugins = with pkgs.obs-studio-plugins; [
+    obs-vaapi
   ];
 
   networking.hostName = "Yura-PC"; # Define your hostname.

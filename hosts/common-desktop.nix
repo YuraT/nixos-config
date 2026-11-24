@@ -72,6 +72,10 @@
   programs.bat.enable = true;
   programs.htop.enable = true;
   programs.nix-ld.enable = true;
+  programs.nix-ld.libraries = with pkgs; [
+    stdenv.cc.cc.lib
+    # Add other common libraries if needed (e.g., zlib, glib)
+  ];
   # programs.steam.enable = true;
 
   # https://nixos.wiki/wiki/Docker
@@ -131,7 +135,9 @@
     kdePackages.filelight
     kdePackages.flatpak-kcm
     kdePackages.kate
+    kdePackages.partitionmanager
     kdePackages.yakuake
+    mission-center
     (mpv.override {
       scripts = with pkgs.mpvScripts; [
         mpris
@@ -160,6 +166,7 @@
     antigravity-cli
     antigravity-ide-fhs
     codex
+    bubblewrap
     # codex-acp
     # github-copilot-cli
     # opencode
@@ -168,7 +175,7 @@
     # C
     gcc
     valgrind
-    
+
     # Python
     python3
     poetry
@@ -193,10 +200,10 @@
     # Gleam
     gleam
     beamMinimal28Packages.erlang
-    
+
     # Racket
     racket
-    
+
     # Ruby
     ruby
 
