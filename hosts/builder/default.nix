@@ -8,8 +8,6 @@
   boot.kernelPackages = pkgs.linuxKernel.packages.linux_6_12;
   services.qemuGuest.enable = true;
   security.sudo.wheelNeedsPassword = false;
-  programs.git.enable = true;
-  environment.systemPackages = [ pkgs.transcrypt ];
   system.stateVersion = "24.11";
 
   # Bound memory pressure on the initial 4 vCPU / 8 GiB VM.

@@ -56,11 +56,7 @@
 
   # Install firefox.
   programs.firefox.enable = true;
-  programs.git.enable = true;
-  programs.neovim.enable = true;
 
-  programs.bat.enable = true;
-  programs.htop.enable = true;
   programs.wireshark.enable = true;
 
   # List packages installed in system profile. To search, run:
@@ -78,23 +74,13 @@
   ];
 
   environment.systemPackages = with pkgs; [
-    dust
-    eza
-    fastfetch
-    fd
     host-spawn # for flatpaks
     kdePackages.flatpak-kcm
     kdePackages.filelight
     kdePackages.kate
     kdePackages.yakuake
     ldns
-    micro
     mpv
-    openssl
-    ripgrep
-    starship
-    tealdeer
-    transcrypt
     waypipe
     whois
     zfs

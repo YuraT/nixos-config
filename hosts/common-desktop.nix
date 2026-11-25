@@ -60,16 +60,12 @@
   hardware.bluetooth.enable = true;
   hardware.bluetooth.powerOnBoot = false;
   programs.kdeconnect.enable = true;
-  programs.git.enable = true;
   programs.git.lfs.enable = true;
   # https://nixos.wiki/wiki/Git
   programs.git.package = pkgs.git.override { withLibsecret = true; doInstallCheck = false; };
   programs.lazygit.enable = true;
-  programs.neovim.enable = true;
   programs.wireshark.enable = true;
   programs.wireshark.package = pkgs.wireshark; # wireshark-cli by default
-  programs.bat.enable = true;
-  programs.htop.enable = true;
   programs.nix-ld.enable = true;
   programs.nix-ld.libraries = with pkgs; [
     stdenv.cc.cc.lib
@@ -95,17 +91,7 @@
    ];
 
   environment.systemPackages = with pkgs; [
-    dust
-    eza
-    fastfetch
-    fd
-    helix
-    micro
-    openssl
-    ripgrep
-    starship
-    tealdeer
-    transcrypt
+
   ] ++ [
     efibootmgr
     ffmpeg

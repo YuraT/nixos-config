@@ -39,4 +39,23 @@
   services.openssh.settings.KbdInteractiveAuthentication = false;
 
   programs.fish.enable = true;
+  programs.git.enable = true;
+
+  programs.bat.enable = true;
+  programs.htop.enable = true;
+  programs.neovim.enable = true;
+
+  environment.systemPackages = with pkgs; [
+    dua
+    dust
+    eza
+    fastfetch
+    fd
+    micro
+    openssl
+    ripgrep
+    starship
+    tealdeer
+    transcrypt
+  ];
 }

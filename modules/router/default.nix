@@ -52,29 +52,15 @@ in
   security.sudo.wheelNeedsPassword = false;
 
   programs.firefox.enable = true;
-  programs.git.enable = true;
-  programs.neovim.enable = true;
-  programs.bat.enable = true;
-  programs.htop.enable = true;
   programs.wireshark.enable = true;
   programs.wireshark.package = pkgs.wireshark; # wireshark-cli by default
 
   environment.systemPackages = with pkgs; [
-    dust
-    eza
-    fastfetch
-    fd
     kdePackages.kate
     ldns
     lsof
-    micro
     mpv
-    openssl
-    ripgrep
     rustscan
-    starship
-    tealdeer
-    transcrypt
     wakeonlan
     waypipe
     whois
