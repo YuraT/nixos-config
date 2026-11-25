@@ -75,6 +75,11 @@ let
       hostname = "etappi";
       ip-address = "${ifs.lan.p4}.12";
     }
+    {
+      hw-address = "bc:24:11:09:b1:62";
+      hostname = "nix-builder";
+      ip-address = "${ifs.lan.p4}.20";
+    }
   ];
 
   reservations.lan.v6.reservations = [
@@ -97,6 +102,11 @@ let
       duid = "00:02:00:00:ab:11:6b:56:93:72:0b:3c:84:11";
       hostname = "etappi";
       ip-addresses = [ "${ifs.lan.p6}::12:1" ];
+    }
+    {
+      duid = "00:03:00:01:bc:24:11:09:b1:62";
+      hostname = "nix-builder";
+      ip-addresses = [ "${ifs.lan.p6}::20:1" ];
     }
   ];
 

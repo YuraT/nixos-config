@@ -72,6 +72,8 @@ in
     user_rules = [
       # DNS rewrites
       "|grouter.${domain}^$dnsrewrite=${ifs.lan.ulaAddr}"
+      "|nix-builder.${domain}^$dnsrewrite=${ifs.lan.p4}.20"
+      "|nix-builder.${domain}^$dnsrewrite=${ifs.lan.ulaPrefix}::20:1"
       "|pve-1.${sysdomain}^$dnsrewrite=${ifs.lan.p4}.5"
       "|pve-1.${sysdomain}^$dnsrewrite=${ifs.lan.ulaPrefix}::5:1"
       "|pve-3.${sysdomain}^$dnsrewrite=${ifs.lan.p4}.7"

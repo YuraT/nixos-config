@@ -2,6 +2,40 @@
 {
   networking.hostName = "nix-builder";
   networking.networkmanager.enable = true;
+  networking.networkmanager.settings.main.hostname-mode = "none";
+  networking.networkmanager.ensureProfiles.profiles.builder = {
+    connection = {
+      id = "Wired connection 1";
+      uuid = "23130196-a004-3673-96ee-c53ff9f93334";
+      type = "ethernet";
+      interface-name = "enp6s18";
+    };
+    ipv4 = { method = "auto"; dhcp-hostname = "nix-builder"; dhcp-client-id = "mac"; };
+    ipv6 = {
+      method = "auto";
+      dhcp-duid = "00:03:00:01:bc:24:11:09:b1:62";
+      dhcp-hostname = "nix-builder";
+      addr-gen-mode = "eui64";
+      token = "::20:1";
+      ip6-privacy = 0;
+    };
+  };
+  secrix.hostPubKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGH9PrjExsi7rjDsnbk2Z7KUH3RJw29FuNHoEEOG/Sg/";
+  secrix.services = {
+    nix-serve.secrets.cache-key = {
+      encrypted.file = ./secrets/cache-key.age;
+      decrypted.user = "root";
+    };
+    woodpecker-agent-nix = {
+      secretsDirName = "nix-builder-ci-secrets";
+      secretsServiceName = "nix-builder-ci-secrets";
+      secrets = {
+        woodpecker-agent-env.encrypted.file = ./secrets/woodpecker-agent.env.age;
+        transcrypt-password.encrypted.file = ./secrets/transcrypt-password.age;
+      };
+    };
+  };
+  imports = [ ./https.nix ];
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
   boot.loader.systemd-boot.configurationLimit = 5;
@@ -22,14 +56,15 @@
   };
   nix.optimise.automatic = true;
 
-  # Only serve on the LAN IPv4 address, including on this dual-stack VM.
+  # HTTPS is terminated by Caddy; the raw cache is loopback-only.
   services.nix-serve = {
     enable = true;
     package = pkgs.nix-serve-ng;
-    bindAddress = "10.17.1.100";
-    openFirewall = true;
-    secretKeyFile = "/var/lib/nix-cache/cache-key.sec";
+    bindAddress = "127.0.0.1";
+    secretKeyFile = config.secrix.services.nix-serve.secrets.cache-key.decrypted.path;
   };
+  # Lix (used by nix-serve-ng) needs HOME even for a DynamicUser service.
+  systemd.services.nix-serve.environment.HOME = "/var/empty";
 
   users.groups.woodpecker = { };
   users.users.woodpecker = {
@@ -41,13 +76,15 @@
     enable = true;
     environment = {
       WOODPECKER_BACKEND = "local";
-      WOODPECKER_SERVER = "woodpecker.cazzzer.com:9000";
+      WOODPECKER_SERVER = "woodpecker-grpc.cazzzer.com";
+      WOODPECKER_GRPC_SECURE = "true";
+      WOODPECKER_GRPC_SKIP_VERIFY = "false";
       WOODPECKER_MAX_WORKFLOWS = "1";
       WOODPECKER_AGENT_LABELS = "repo=CaZzzer/nix-conf,!nix-builder=true";
       WOODPECKER_BACKEND_LOCAL_TEMP_DIR = "/var/lib/woodpecker/workspaces";
     };
     # Root-owned, mode 0600; may also override server/TLS settings above.
-    environmentFile = [ "/var/lib/woodpecker/agent.env" ];
+    environmentFile = [ config.secrix.services.woodpecker-agent-nix.secrets.woodpecker-agent-env.decrypted.path ];
     path = with pkgs; [
       bash coreutils findutils git git-lfs openssh openssl python3 transcrypt
       woodpecker-plugin-git config.nix.package
@@ -60,11 +97,8 @@
     StateDirectory = "woodpecker";
     ReadWritePaths = [ "/var/lib/nix-ci" ];
   };
-  systemd.services.woodpecker-agent-nix.unitConfig.ConditionPathExists =
-    "/var/lib/woodpecker/agent.env";
   systemd.tmpfiles.rules = [
     "d /var/lib/woodpecker/workspaces 0700 woodpecker woodpecker -"
     "d /var/lib/nix-ci 0750 woodpecker woodpecker -"
-    "d /var/lib/nix-cache 0700 root root -"
   ];
 }

@@ -1,4 +1,9 @@
-{ config, pkgs, ... }: {
+{ config, pkgs, ... }:
+let
+  vars = import ../vars;
+  auth = vars.private.cache;
+in
+{
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 
@@ -20,7 +25,16 @@
   };
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
-  nix.settings.extra-substituters = [ "http://10.17.1.100:5000" ];
+  nix.settings.extra-substituters = [ "https://nix-builder.${vars.domain}" ];
+  nix.settings.netrc-file = "/etc/nix/netrc";
+  environment.etc."nix/netrc" = {
+    mode = "0600";
+    text = ''
+      machine nix-builder.${vars.domain}
+      login ${auth.username}
+      password ${auth.password}
+    '';
+  };
   nix.settings.extra-trusted-public-keys = [
     "nix-builder:PhxOkUyF2KD9ALkSC6saB2zoPp1o6hMOOpgp5/gngKI="
   ];

@@ -12,8 +12,5 @@ clone:
 steps:
   - name: build-and-cache
     image: bash
-    environment:
-      TRANSCRYPT_PASSWORD:
-        from_secret: transcrypt_password
     commands:
       - bash ci/build.sh

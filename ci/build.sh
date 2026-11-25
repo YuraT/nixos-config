@@ -2,6 +2,9 @@
 set -euo pipefail
 # Woodpecker traces commands; keep the password out of its logs.
 set +x
+if [[ -z "${TRANSCRYPT_PASSWORD:-}" ]]; then
+  TRANSCRYPT_PASSWORD=$(cat /run/nix-builder-ci-secrets/transcrypt-password)
+fi
 : "${TRANSCRYPT_PASSWORD:?Set the transcrypt_password Woodpecker secret}"
 transcrypt --yes --cipher=aes-256-cbc --password="$TRANSCRYPT_PASSWORD" >/dev/null
 unset TRANSCRYPT_PASSWORD
