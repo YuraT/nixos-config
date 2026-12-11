@@ -138,12 +138,12 @@
     virt-viewer
     waypipe
   ] ++ [
-    # jetbrains.rust-rover
-    # jetbrains.goland
-    jetbrains.clion
-    # jetbrains.idea
-    jetbrains.pycharm
-    jetbrains.webstorm
+    # rust-rover
+    # goland
+    # clion
+    # idea
+    pycharm
+    webstorm
     android-studio
     rustup
     zed-editor
