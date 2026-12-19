@@ -5,10 +5,6 @@ labels:
   backend: local
   nix-builder: true
 
-clone:
-  - name: clone
-    image: woodpecker-plugin-git
-
 steps:
   - name: build-and-cache
     image: bash
