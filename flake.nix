@@ -26,9 +26,13 @@
       url = "github:nix-community/lanzaboote/v1.1.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    delta-nix = {
+      url = "github:zed-industries/delta-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = { self, nixpkgs, home-manager, plasma-manager, nixos-generators, secrix, lanzaboote }:
+  outputs = { self, nixpkgs, home-manager, plasma-manager, nixos-generators, secrix, lanzaboote, delta-nix }:
   let
     hmModule = file: {
       imports = [ home-manager.nixosModules.home-manager ];
@@ -72,6 +76,7 @@
       };
       Yura-PC = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
+        specialArgs = { inherit delta-nix; };
         modules = [
           ./modules
           ./hosts/common.nix
@@ -84,6 +89,7 @@
       };
       Yura-TPX13 = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
+        specialArgs = { inherit delta-nix; };
         modules = [
           lanzaboote.nixosModules.lanzaboote
           ./modules

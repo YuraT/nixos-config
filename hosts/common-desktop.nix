@@ -1,4 +1,4 @@
-{ config, lib, pkgs, ... }:
+{ config, lib, pkgs, delta-nix, ... }:
 
 {
   opts.kb-input.enable = true;
@@ -148,6 +148,7 @@
     rustup
     zed-editor
     package-version-server # for zed
+    delta-nix.packages.${pkgs.stdenv.hostPlatform.system}.default
     antigravity-cli
     antigravity-ide-fhs
     codex
