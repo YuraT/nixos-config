@@ -31,6 +31,8 @@ let
     "|sync."
     "|minecruft."
     "|n8n."
+    "|dawarich."
+    "|immich."
   ];
 in
 {
