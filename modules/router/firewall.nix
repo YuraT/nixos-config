@@ -48,6 +48,7 @@ in
           type inet_proto . inet_service : ipv4_addr . inet_service
           elements = {
               tcp . 8006 : ${ifs.lan50.p4}.10 . 8006,
+              udp . 19179 : 192.168.1.9 . 51820,
               # opnsense vpn endpoints
               # the plan is to maybe eventually move these to nixos
               udp . 18596 : ${vars.extra.opnsense.addr4} . 18596,
